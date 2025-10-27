@@ -11,6 +11,10 @@ type Database struct {
 	DB *gorm.DB
 }
 
+func (d *Database) Gorm() *gorm.DB {
+	return d.DB
+}
+
 func NewDatabase(cfg *Config) (*Database, error) {
 	dsn := fmt.Sprintf(
 		"host=%s user=%s password=%s dbname=%s port=%s sslmode=disable TimeZone=%s",

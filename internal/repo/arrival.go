@@ -6,12 +6,12 @@ import "time"
 需求：增加arr ；列出今日arr ；可选从name或者id查arr
 */
 func (r *Repo) AddArrival(a *Arrival) error {
-	return r.db.DB.Create(a).Error
+	return r.db.Gorm().Create(a).Error
 }
 
 func (r *Repo) GetArrivalByID(pid int64) ([]Arrival, error) {
 	var arr []Arrival
-	err := r.db.DB.Where("people_id = ?", pid).Order("ts_utc asc").Find(&arr).Error
+	err := r.db.Gorm().Where("people_id = ?", pid).Order("ts_utc asc").Find(&arr).Error
 	return arr, err
 }
 
@@ -22,7 +22,7 @@ func (r *Repo) GetArrivalsToday() ([]Arrival, error) {
 	endOfDay := startOfDay.Add(24 * time.Hour)
 
 	var arr []Arrival
-	err := r.db.DB.
+	err := r.db.Gorm().
 		Where("ts_utc >= ? AND ts_utc < ?", startOfDay, endOfDay).
 		Order("ts_utc DESC").
 		Find(&arr).Error

@@ -1,7 +1,6 @@
 package repo
 
 import (
-	"gorm.io/gorm"
 	"labgate/internal/infra"
 )
 
@@ -16,9 +15,10 @@ import (
 //}
 
 type Repo struct {
-	db *gorm.DB
+	db *infra.Database
 }
 
 func NewRepo(database *infra.Database) *Repo {
-	return &Repo{db: database.DB}
+
+	return &Repo{db: database}
 }
