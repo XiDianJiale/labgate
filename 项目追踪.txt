@@ -1,0 +1,25 @@
+说说我今天的代码完成度：
+docker-compose留了持久化但是arrivalService中没有持久化
+没有做CSV日志导出 （代码 问价路径等等
+
+
+still type Repo struct {
+      	db *gorm.DB
+      }
+
+
+      有问题
+
+
+to do list:
+1.搞懂gorm.DB是什么东西
+2.协调好 main repo db.go 解决现在知道的这个大问题
+
+2.5 系统学习docker  docker-compose 后整理笔记 ，实用价值是可以在本次项目中进行多次删除和重建进行测试和debug工作
+
+3.交给ai / cursor等多次调试  （尝试使用openai的codex 连接github仓库
+4.尝试引入工程性debug方法测试
+
+
+
+没有前端点击两次签到的逻辑

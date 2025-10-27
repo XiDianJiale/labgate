@@ -1,0 +1,27 @@
+FROM golang:1.25-alpine AS builder
+
+WORKDIR /app
+
+# 复制依赖文件
+COPY go.mod go.sum ./
+RUN go mod download
+
+# 复制源代码
+COPY . .
+
+# 编译应用
+RUN CGO_ENABLED=0 GOOS=linux go build -o labgate ./cmd/labgate
+
+# 运行阶段
+FROM alpine:latest
+
+RUN apk --no-cache add ca-certificates tzdata
+
+WORKDIR /root/
+
+# 从构建阶段复制可执行文件
+COPY --from=builder /app/labgate .
+
+EXPOSE 8080
+
+CMD ["./labgate"]
